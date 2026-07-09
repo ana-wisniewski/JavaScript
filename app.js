@@ -1,6 +1,6 @@
 const btnTema = document.querySelector("#btn-tema");
 
-btnTema.addEventListener('click' ,() => {
+btnTema.addEventListener('click', () => {
 
     document.body.classList.toggle('dark');
 
@@ -8,10 +8,11 @@ btnTema.addEventListener('click' ,() => {
 
     btnTema.textContent = modoEscuro ? 'Modo Claro' : 'Modo Escuro';
 
-    console.log('Modo Escuro Ativado');
+    console.log('Modo Escuro Ativado!');
 });
 
-/* Perfil ocultar e Mostrar*/
+btnTema.addEventListener('click', ()=> {
+});
 
 const btnToggleInfo = document.querySelector('#btn-toggle-info');
 const infoCorpo     = document.querySelector('#info-corpo');
@@ -21,12 +22,84 @@ btnToggleInfo.addEventListener('click', () => {
     const visivel = infoCorpo.style.display !== 'none';
 
     if(visivel){
-        infoCorpo.style.display = 'none'
+        infoCorpo.style.display = 'none';
         btnToggleInfo.textContent = 'Mostrar';
     } else {
         infoCorpo.style.display = 'block';
-        btnToggleInfo.E=textContent = 'Ocultar';
+        btnToggleInfo.textContent = 'Ocultar';
+
     }
 
     console.log('Informações Visiveis ${!visivel}');
+});
+
+
+const btnAumentarJS = document.querySelector('#btn-aumentar-js');
+const barraJS       = document.querySelector('#barra-js');
+const nivelJS       = document.querySelector('#nivel-js');
+
+btnAumentarJS.addEventListener('click' , () => {
+
+    const nivelAtual = parseInt(nivelJS.textContent);
+
+    if (nivelAtual >= 100) {
+        btnAumentarJS.textContent = 'JavaScript Dominado!';
+        btnAumentarJS.disabled    = true;
+        return;
+    }
+
+    const novoNivel = Math.min(nivelAtual + 10, 100);
+
+    nivelJS.textContent = novoNivel + '%';
+    barraJS.style.width = novoNivel + '%';
+
+    console.log('Nivel JS Agora: ${novoNivel}%');
+
+});
+
+const btnEditarNome = document.querySelector('#btn-editar-nome');
+const formEdicao    = document.querySelector('#form-edicao');
+const inputNome     = document.querySelector('#input-nome');
+const inputProfissao = document.querySelector('#input-profissao');
+const nomeUsuario   = document.querySelector('#nome-usuario');
+const profissaoUsuario = document.querySelector('#profissao-usuario');
+
+btnEditarNome.addEventListener('click' ,() => {
+    formEdicao.style.display = 'block';
+
+    inputNome.value = nomeUsuario.textContent;
+    inputProfissao.value = profissaoUsuario.textContent;
+
+    console.log('Formulário Aberto. Nome Atual: ${inputNome.value}');
+
+
+
+    console.log('Informações Visiveis ${!visivel}');
+});
+
+/* Salvar e Cancelar Alterações de Perfil */
+
+const btnSalvar = document.querySelector('#btn-salvar');
+const btnCancelar = document.querySelector('#btn-cancelar');
+
+btnCancelar.addEventListener('click', () =>{
+    formEdicao.style.display = 'none';
+    console.log("Edição Cancelada!");
+});
+
+btnSalvar.addEventListener('click', () => {
+    const novoNome = inputNome.value.trim();
+    const novaProfissao = inputProfissao.value.trim();
+
+    if (novoNome === ''){
+        alert('O nome não pode ser vazio! Tongão!');
+        return;
+    }
+
+    nomeUsuario.textContent = novoNome;
+    profissaoUsuario.textContent = novaProfissao || 'Sem Profissão';
+
+    formEdicao.style.display = 'none';
+
+        console.log('Perfil salvo: ${novoNome} ${novaProfissao}');
 });
