@@ -92,7 +92,7 @@ btnSalvar.addEventListener('click', () => {
     const novaProfissao = inputProfissao.value.trim();
 
     if (novoNome === ''){
-        alert('O nome não pode ser vazio! Tongão!');
+        alert('O nome não pode ser vazio!');
         return;
     }
 
@@ -102,4 +102,74 @@ btnSalvar.addEventListener('click', () => {
     formEdicao.style.display = 'none';
 
         console.log('Perfil salvo: ${novoNome} ${novaProfissao}');
+});
+
+/*Troca de foto de perfil */
+
+const btnTrocarFoto = document.querySelector('#btn-trocar-foto');
+const fotoOpcoes    = document.querySelector('#foto-opcoes');
+const fotoPerfil    = document.querySelector('#foto-perfil');
+
+btnTrocarFoto.addEventListener('click', () =>{
+    if (fotoOpcoes.style.display === 'block'){
+            fotoOpcoes.style.display = 'none';
+
+    } else {
+        fotoOpcoes.style.display = 'block';
+        formEdicao.style.display = 'none';
+    }
+    
+});
+
+const todasFotos = document.querySelectorAll('.foto-opcao');
+
+todasFotos.forEach(opcao =>{
+    opcao.addEventListener('click', () => {
+        const seed = opcao.dataset.seed;
+
+        fotoPerfil.src = `https://api.dicebear.com/7.x/adventurer/svg?seed=${seed}`;
+        todasFotos.forEach(f => f.classList.remove('selecionada'));
+        opcao.classList.add('selecionada');
+
+        fotoOpcoes.style.display = 'none';
+
+    console.log(`Avatar trocado para: ${seed}`);
+    });
+});
+
+/*Verificar conta e fazer upgrade */
+
+const btnVerificar = document.querySelector('#btn-verificar');
+const badgeVerificacao = document.querySelector('#badge-verificacao');
+const  totalConexoes = document.querySelector('#total-conexoes');
+
+btnVerificar.addEventListener('click', () => {
+    badgeVerificacao.className = 'badge badge-green';
+    badgeVerificacao.textContent = 'Verificado';
+
+    const atual = parseInt(totalConexoes.textContent);
+    totalConexoes.textContent = atual + 1;
+
+    btnVerificar.textContent = 'Conta Verificada';
+    btnVerificar.disabled    = true;
+});
+
+const btnUpgrade  = document.querySelector('#btn-upgrade');
+const badgePlano  = document.querySelector('#badge-plano');
+const statusbadge = document.querySelector('#status-badge');
+
+btnUpgrade.addEventListener('click', () => {
+    badgePlano.className = 'badge badge-purple';
+    badgePlano.textContent = 'Premium';
+
+    btnUpgrade.textContent = 'Plano Premium Ativado';
+    btnUpgrade.disabled = true;
+
+    const atual = parseInt(totalConexoes.textContent);
+    totalConexoes.textContent = atual + 50;
+
+    statusbadge.innerHTML = 'Premium';
+    statusbadge.style.background = '#white';
+    statusbadge.style.color = 'purple';
+
 });
